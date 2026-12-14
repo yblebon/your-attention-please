@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>France 2027 Candidates — Documentation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap');
+
+:root {
+  --bg:#0c0e12; --bg2:#13161c; --bg3:#1a1e27;
+  --border:#252a36; --border2:#2e3447;
+  --text:#cdd2de; --text-muted:#6b7591; --text-dim:#4a5270;
+  --accent:#e8b55a; --accent2:#f0ca8a;
+  --green:#5ac98e; --blue:#5ab4e8; --red:#e87a5a; --purple:#a47ae8;
+  --heading:#f0f2f8; --code-bg:#161a24; --sidebar-w:260px; --radius:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.7;
+     color:var(--text);background:var(--bg);overflow-x:hidden;}
+::selection{background:rgba(232,181,90,.2);color:var(--accent2);}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+.layout{display:flex;min-height:100vh;}
+.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--bg2);
+         border-right:1px solid var(--border);position:sticky;top:0;
+         height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+.sidebar-header{padding:28px 22px 20px;border-bottom:1px solid var(--border);}
+.logo-mark{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;
+           color:var(--heading);letter-spacing:-0.5px;display:flex;
+           align-items:center;gap:9px;}
+.logo-mark .bracket{color:var(--accent);font-size:22px;}
+.logo-sub{font-family:'JetBrains Mono',monospace;font-size:10px;
+          color:var(--text-muted);margin-top:4px;letter-spacing:0.05em;
+          text-transform:uppercase;}
+.sidebar-nav{padding:16px 0 24px;flex:1;}
+.nav-group{margin-bottom:4px;}
+.nav-group-label{font-size:9px;font-weight:600;letter-spacing:0.12em;
+                 text-transform:uppercase;color:var(--text-dim);
+                 padding:10px 22px 4px;}
+.nav-link{display:flex;align-items:center;gap:8px;padding:6px 22px;
+          font-size:13.5px;color:var(--text-muted);text-decoration:none;
+          transition:color .15s,background .15s;border-left:2px solid transparent;}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.03);}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);
+                 background:rgba(232,181,90,.06);}
+.nav-link .dot{width:5px;height:5px;border-radius:50%;background:currentColor;
+               opacity:0.5;flex-shrink:0;}
+.main{flex:1;min-width:0;padding:0 0 80px;}
+.hero{background:linear-gradient(135deg,var(--bg2) 0%,var(--bg) 60%);
+      border-bottom:1px solid var(--border);padding:64px 64px 52px;
+      position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;
+  width:320px;height:320px;
+  background:radial-gradient(circle,rgba(232,181,90,.08) 0%,transparent 70%);
+  pointer-events:none;}
+.hero::after{content:'{ }';position:absolute;bottom:-20px;right:60px;
+  font-family:'JetBrains Mono',monospace;font-size:140px;font-weight:500;
+  color:rgba(232,181,90,.04);pointer-events:none;line-height:1;}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;
+  background:var(--accent);}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:46px;
+  color:var(--heading);letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px;}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero-desc{font-size:16px;color:var(--text-muted);max-width:560px;
+  line-height:1.6;margin-bottom:28px;}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;
+       border-radius:4px;border:1px solid;}
+.badge-green{color:var(--green);border-color:rgba(90,201,142,.3);background:rgba(90,201,142,.06);}
+.badge-blue{color:var(--blue);border-color:rgba(90,180,232,.3);background:rgba(90,180,232,.06);}
+.badge-accent{color:var(--accent);border-color:rgba(232,181,90,.3);background:rgba(232,181,90,.06);}
+.section{padding:52px 64px;border-bottom:1px solid var(--border);}
+.section:last-child{border-bottom:none;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:8px;}
+.section > h2{font-family:'Syne',sans-serif;font-weight:700;font-size:26px;
+  color:var(--heading);letter-spacing:-0.5px;margin-bottom:24px;}
+h3{font-family:'Syne',sans-serif;font-weight:600;font-size:17px;
+  color:var(--heading);letter-spacing:-0.2px;margin:32px 0 12px;}
+p{margin-bottom:14px;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{color:var(--accent2);text-decoration:underline;}
+strong{color:var(--heading);font-weight:600;}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  background:var(--code-bg);border:1px solid var(--border);color:var(--accent2);
+  padding:1px 6px;border-radius:3px;white-space:nowrap;}
+pre{background:var(--code-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;overflow-x:auto;
+  margin:16px 0;}
+pre code{background:none;border:none;padding:0;color:var(--text);
+  font-size:13px;line-height:1.65;white-space:pre;}
+.kw{color:var(--purple);} .str{color:var(--green);}
+.cmt{color:var(--text-dim);font-style:italic;} .num{color:var(--blue);}
+.key{color:var(--accent);} .cmd{color:var(--green);}
+.flag{color:var(--blue);} .arg{color:var(--accent2);}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
+.feature-card{background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;transition:border-color .2s;}
+.feature-card:hover{border-color:var(--border2);}
+.feature-card-title{font-family:'JetBrains Mono',monospace;font-size:13px;
+  font-weight:500;color:var(--accent);margin-bottom:8px;display:flex;
+  align-items:center;gap:8px;}
+.feature-card-title::before{content:'';display:block;width:6px;height:6px;
+  border-radius:50%;background:var(--accent);}
+.feature-card p{font-size:13.5px;color:var(--text-muted);margin:0;}
+.callout{display:flex;gap:12px;padding:14px 18px;border-radius:var(--radius);
+  border-left:3px solid;font-size:13.5px;margin:16px 0;}
+.callout-tip{background:rgba(90,201,142,.06);border-color:var(--green);}
+.callout-warn{background:rgba(232,181,90,.06);border-color:var(--accent);}
+.callout-info{background:rgba(90,180,232,.06);border-color:var(--blue);}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.callout-body{color:var(--text-muted);}
+.callout-body strong{color:var(--heading);}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0;}
+[id]{scroll-margin-top:24px;}
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .hero,.section{padding:40px 28px;}
+  .feature-grid{grid-template-columns:1fr;}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hero > *{animation:fadeUp .5s ease both;}
+.hero > *:nth-child(1){animation-delay:.05s;}
+.hero > *:nth-child(2){animation-delay:.12s;}
+.hero > *:nth-child(3){animation-delay:.19s;}
+.hero > *:nth-child(4){animation-delay:.26s;}
+</style>
+</head>
+<body>
+<div class='layout'>
+  <nav class='sidebar'>
+    <div class='sidebar-header'>
+      <div class='logo-mark'><span class='bracket'>[</span>France2027<span class='bracket'>]</span></div>
+      <div class='logo-sub'>france-2027-candidates · docs</div>
+    </div>
+    <div class='sidebar-nav'>
+      <div class='nav-group'>
+        <div class='nav-group-label'>Introduction</div>
+        <a class='nav-link active' href='#overview'><span class='dot'></span>Overview</a>
+        <a class='nav-link' href='#features'><span class='dot'></span>Features</a>
+      </div>
+      <div class='nav-group'>
+        <div class='nav-group-label'>Guide</div>
+        <a class='nav-link' href='#getting-started'><span class='dot'></span>Getting Started</a>
+        <a class='nav-link' href='#usage'><span class='dot'></span>Usage</a>
+      </div>
+      <div class='nav-group'>
+        <div class='nav-group-label'>Reference</div>
+        <a class='nav-link' href='#architecture'><span class='dot'></span>Architecture</a>
+        <a class='nav-link' href='#license'><span class='dot'></span>License</a>
+      </div>
+    </div>
+  </nav>
+  <main class='main'>
+    <section class='hero' id='overview'>
+      <div class='hero-eyebrow'>Static site · Elections</div>
+      <h1>France 2027 <em>Candidates</em></h1>
+      <p class='hero-desc'>A static web page listing candidates for the 2027 French presidential election, with customizable tabbed sections driven by a JSON file. A Git hook keeps the page version and last-updated date current on every commit.</p>
+      <div class='hero-badges'>
+        <span class='badge badge-green'>static site</span>
+        <span class='badge badge-blue'>node.js script</span>
+        <span class='badge badge-accent'>v1.0.8</span>
+      </div>
+    </section>
+
+    <section class='section' id='features'>
+      <div class='section-label'>Capabilities</div>
+      <h2>Features</h2>
+      <p>Inferred from the source tree, as no Gherkin feature files were provided.</p>
+      <div class='feature-grid'>
+        <div class='feature-card'>
+          <div class='feature-card-title'>Candidate pages</div>
+          <p>Static pages <code>docs/index.html</code> and <code>docs/france-2027-candidates.html</code> present candidates as cards.</p>
+        </div>
+        <div class='feature-card'>
+          <div class='feature-card-title'>Custom sections</div>
+          <p>Each entry in <code>docs/sections.json</code> becomes an extra tab with a label, note and candidate list.</p>
+        </div>
+        <div class='feature-card'>
+          <div class='feature-card-title'>Forgiving name matching</div>
+          <p>Candidate names must match the cards, but case and accents are ignored.</p>
+        </div>
+        <div class='feature-card'>
+          <div class='feature-card-title'>Console diagnostics</div>
+          <p>Unknown candidate names in a section are reported in the browser console.</p>
+        </div>
+        <div class='feature-card'>
+          <div class='feature-card-title'>Auto version bump</div>
+          <p>A pre-commit hook increments the patch version and sets today's date on every commit.</p>
+        </div>
+        <div class='feature-card'>
+          <div class='feature-card-title'>Version marker</div>
+          <p>Version and date are written into the <code>&lt;!--version--&gt;</code> marker in <code>docs/index.html</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='section' id='getting-started'>
+      <div class='section-label'>Setup</div>
+      <h2>Getting Started</h2>
+
+      <h3>Prerequisites</h3>
+      <p>Git, Node.js (the bump script uses only built-in modules), and a browser or any static file server.</p>
+
+      <h3>Installation</h3>
+<pre><code><span class='cmd'>git</span> clone <span class='arg'>&lt;your-repo-url&gt;</span>
+<span class='cmd'>cd</span> <span class='arg'>&lt;your-repo-directory&gt;</span>
+
+<span class='cmt'># Enable the version-bump hook (once per clone)</span>
+<span class='cmd'>git</span> config core.hooksPath .githooks</code></pre>
+
+      <h3>Running</h3>
+      <p>The site is static. Open <code>docs/index.html</code> in a browser, or serve the <code>docs/</code> folder:</p>
+<pre><code><span class='cmd'>npx</span> serve docs
+<span class='cmt'># or</span>
+<span class='cmd'>python3</span> -m http.server <span class='flag'>--directory</span> docs <span class='num'>8000</span></code></pre>
+
+      <div class='callout callout-tip'>
+        <div class='callout-icon'>💡</div>
+        <div class='callout-body'><strong>Tip:</strong> the hook must be enabled once per clone with <code>git config core.hooksPath .githooks</code>; otherwise the version will not bump.</div>
+      </div>
+    </section>
+
+    <section class='section' id='usage'>
+      <div class='section-label'>Examples</div>
+      <h2>Usage</h2>
+
+      <h3>Add a custom section</h3>
+      <p>Edit <code>docs/sections.json</code>. Each entry becomes a tab:</p>
+<pre><code>{
+  <span class='key'>"sections"</span>: [
+    {
+      <span class='key'>"id"</span>: <span class='str'>"former-pms"</span>,
+      <span class='key'>"label"</span>: <span class='str'>"Former Prime Ministers"</span>,
+      <span class='key'>"note"</span>: <span class='str'>"Have previously headed the French government"</span>,
+      <span class='key'>"candidates"</span>: [<span class='str'>"Édouard Philippe"</span>, <span class='str'>"Gabriel Attal"</span>]
+    }
+  ]
+}</code></pre>
+      <div class='callout callout-info'>
+        <div class='callout-icon'>ℹ️</div>
+        <div class='callout-body'><strong>Matching:</strong> names must match the cards; case and accents are ignored. Unknown names are reported in the browser console.</div>
+      </div>
+
+      <h3>Bump the version automatically</h3>
+<pre><code><span class='cmd'>git</span> commit <span class='flag'>-m</span> <span class='str'>"Update candidates"</span>
+<span class='cmt'># version bumped to 1.0.9 (YYYY-MM-DD)</span></code></pre>
+      <p>The hook stages <code>docs/version.json</code> and <code>docs/index.html</code> automatically.</p>
+
+      <h3>Bump the version manually</h3>
+<pre><code><span class='cmd'>node</span> scripts/bump-version.js</code></pre>
+
+      <h3>Version file</h3>
+<pre><code>{
+  <span class='key'>"version"</span>: <span class='str'>"1.0.8"</span>,
+  <span class='key'>"updated"</span>: <span class='str'>"2026-11-26"</span>
+}</code></pre>
+    </section>
+
+    <section class='section' id='architecture'>
+      <div class='section-label'>Structure</div>
+      <h2>Architecture</h2>
+      <p>The <code>docs/</code> folder holds the published site: <code>index.html</code> and <code>france-2027-candidates.html</code> are the pages, <code>sections.json</code> defines the extra tabs, and <code>version.json</code> stores version metadata.</p>
+      <p><code>scripts/bump-version.js</code> increments the patch version, sets today's date, and rewrites the version marker in <code>docs/index.html</code>. The <code>.githooks/pre-commit</code> hook runs this script and stages the changed files.</p>
+    </section>
+
+    <section class='section' id='license'>
+      <div class='section-label'>Legal</div>
+      <h2>License</h2>
+      <p><em>MIT (or your preferred license)</em></p>
+    </section>
+  </main>
+</div>
+<script>
+const sections=document.querySelectorAll('[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+function updateActive(){let c='';sections.forEach(s=>{if(window.scrollY+120>=s.offsetTop)c=s.id;});navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c);});}
+window.addEventListener('scroll',updateActive,{passive:true});
+updateActive();
+navLinks.forEach(a=>{a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h.startsWith('#')){e.preventDefault();const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+</script>
+</body>
+</html>
